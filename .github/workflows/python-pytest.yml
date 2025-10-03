@@ -1,0 +1,41 @@
+# GitHub Actions: Pytest Integration
+
+Este flujo de trabajo ejecuta pruebas automáticas con pytest en cada push o pull request.
+
+Crea el archivo `.github/workflows/python-pytest.yml` con el siguiente contenido:
+
+```yaml
+name: Python package (pytest)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest
+    - name: Run tests with pytest
+      run: |
+        pytest
+```
+
+## Pasos para la integración
+1. Asegúrate de tener tus tests en archivos que comiencen con `test_` o terminen con `_test.py`.
+2. Coloca el archivo anterior en `.github/workflows/python-pytest.yml`.
+3. Haz commit y push a tu repositorio.
+4. Verifica en la pestaña "Actions" de GitHub que el flujo se ejecute correctamente en cada push o pull request.
+
+¿Quieres que genere un ejemplo de test para tu proyecto?

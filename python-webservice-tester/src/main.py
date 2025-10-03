@@ -3,7 +3,7 @@
 def main():
     # Initialize the web service client
     from zeep import Client
-    wsdl = "https://cmhsoluciones.com/KbOrgKbtest2/aws_importarcolaboradorxid.aspx?wsdl"
+    wsdl = "https://cdd.polakgrupo.com/Kioscodev/aws_importarcolaboradorxid.aspx?wsdl"
     client = Client(wsdl)
 
     # Example of calling a method from the web service
