@@ -1,5 +1,5 @@
 import pytest
-from python-webservice-tester/src/utils.webservice_client import WebServiceClient
+from python_webservice_tester.src.utils.webservice_client import WebServiceClient
 
 @pytest.fixture
 def ws_client():
